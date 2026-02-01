@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💘</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: #fff0f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Comic Sans MS", cursive;
+}
+
+.container {
+  text-align: center;
+}
+
+#name {
+  font-size: 40px;
+  color: pink;
+  -webkit-text-stroke: 1px black;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 28px;
+  color: #333;
+}
+
+img {
+  margin: 15px 0;
+}
+
+.buttons {
+  margin-top: 20px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#yes {
+  background: #4CAF50;
+  color: white;
+}
+
+#no {
+  background: #e74c3c;
+  color: white;
+  margin-left: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+  <div id="name">Ayush</div>
+
+  <h2 id="text">Will you be my Valentine? 💖</h2>
+
+  <!-- Image with question -->
+  <img src="teddy1.png" width="220">
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClicked()">Yes</button>
+    <button id="no" onclick="noClicked()">No</button>
+  </div>
+</div>
+
+<script>
+let noTexts = [
+  "Are you sure?",
+  "Really sure?",
+  "Think again!",
+  "Last chance!",
+  "Surely not?",
+  "You might regret this",
+  "Give it another thought",
+  "Are you absolutely certain?",
+  "This could be a mistake",
+  "Have a heart 💔",
+  "Don't be cold",
+  "Change of heart?",
+  "You're breaking my heart 😢",
+  "Is that your final answer?"
+];
+
+let noIndex = 0;
+let yesSize = 18;
+
+function noClicked() {
+  if (noIndex < noTexts.length) {
+    document.getElementById("no").innerText = noTexts[noIndex];
+    noIndex++;
+  }
+  yesSize += 6;
+  document.getElementById("yes").style.fontSize = yesSize + "px";
+}
+
+function yesClicked() {
+  document.getElementById("box").innerHTML = `
+    <div id="name">Ayush</div>
+    <img src="teddy2.png" width="240">
+    <h2>YAYYYY ❤️🥹</h2>
+    <p>You just made my heart very very happy 💕</p>
+  `;
+}
+</script>
+
+</body>
+</html>
